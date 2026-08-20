@@ -94,6 +94,12 @@ export default function Home() {
             Reparo confiavel, acessorios certos e atendimento rapido para quem
             precisa resolver o celular sem perder tempo.
           </p>
+          <div className="mesh-tags" aria-label="Especialidades da SmartCell">
+            <span>malha tecnica</span>
+            <span>apple</span>
+            <span>xiaomi</span>
+            <span>acessorios</span>
+          </div>
           <div className="hero-actions" aria-label="Acoes principais">
             <a className="button button-primary" href={WHATSAPP_REPAIR}>
               Agendar assistencia

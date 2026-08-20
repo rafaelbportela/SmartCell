@@ -35,6 +35,7 @@ test("server-renders the SmartCell landing page", async () => {
   const html = await response.text();
   assert.match(html, /SMARTCELL/);
   assert.match(html, /Assistencia tecnica e loja de celulares/);
+  assert.match(html, /malha tecnica/);
   assert.match(html, /Agendar assistencia/);
   assert.match(html, /wa\.me\/5518996211371/);
   assert.match(html, /Av\. Marechal Deodoro, 291/);
@@ -50,6 +51,7 @@ test("keeps starter preview assets out of the finished site", async () => {
   ]);
 
   assert.match(page, /SMARTCELL/);
+  assert.match(page, /malha tecnica/);
   assert.match(layout, /lang="pt-BR"/);
   assert.match(layout, /generateMetadata/);
   assert.doesNotMatch(page, /_sites-preview|codex-preview/);

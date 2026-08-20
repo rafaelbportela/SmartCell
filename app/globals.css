@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f7fafb;
+  --background: #f1f7f8;
   --foreground: #101316;
   --muted: #5d6874;
   --line: #dce6ea;
   --panel: #ffffff;
   --panel-dark: #11171c;
+  --graphite: #0b1116;
+  --mesh-line: rgba(3, 185, 242, 0.16);
+  --mesh-strong: rgba(73, 180, 175, 0.32);
   --cyan: #03b9f2;
   --teal: #49b4af;
   --yellow: #ffe14d;
@@ -30,7 +33,12 @@ html {
 
 body {
   margin: 0;
-  background: var(--background);
+  background:
+    linear-gradient(rgba(3, 185, 242, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73, 180, 175, 0.08) 1px, transparent 1px),
+    linear-gradient(135deg, #f7fbfc 0%, var(--background) 44%, #e9f2f4 100%);
+  background-attachment: fixed;
+  background-size: 34px 34px, 34px 34px, auto;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
   letter-spacing: 0;
@@ -49,12 +57,18 @@ img {
 main {
   min-height: 100vh;
   overflow-x: hidden;
+  position: relative;
 }
 
 .site-header {
   align-items: center;
-  background: rgba(247, 250, 251, 0.92);
-  border-bottom: 1px solid rgba(16, 19, 22, 0.08);
+  background:
+    linear-gradient(rgba(3, 185, 242, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73, 180, 175, 0.12) 1px, transparent 1px),
+    rgba(11, 17, 22, 0.9);
+  background-size: 22px 22px, 22px 22px, auto;
+  border-bottom: 1px solid rgba(3, 185, 242, 0.28);
+  color: #ffffff;
   display: flex;
   gap: 24px;
   height: 72px;
@@ -88,7 +102,8 @@ footer div {
 
 .brand-mark {
   align-items: center;
-  background: var(--foreground);
+  background:
+    linear-gradient(135deg, var(--cyan) 0 50%, var(--graphite) 50% 100%);
   border: 2px solid var(--cyan);
   color: #ffffff;
   display: inline-flex;
@@ -99,7 +114,7 @@ footer div {
 }
 
 .site-header nav {
-  color: #2e3944;
+  color: rgba(255, 255, 255, 0.78);
   font-size: 14px;
   font-weight: 700;
   gap: 26px;
@@ -127,7 +142,7 @@ footer a:hover,
 
 .hero {
   background-image:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.68) 35%, rgba(0, 0, 0, 0.18) 100%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(3, 10, 14, 0.78) 40%, rgba(0, 0, 0, 0.24) 100%),
     url("/og.png");
   background-position: center;
   background-size: cover;
@@ -136,13 +151,42 @@ footer a:hover,
   position: relative;
 }
 
+.hero::before,
+.hero::after {
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.hero::before {
+  background:
+    linear-gradient(rgba(3, 185, 242, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73, 180, 175, 0.18) 1px, transparent 1px),
+    repeating-linear-gradient(135deg, transparent 0 16px, rgba(255, 225, 77, 0.16) 17px 18px, transparent 19px 34px);
+  background-size: 42px 42px, 42px 42px, 34px 34px;
+  opacity: 0.5;
+}
+
+.hero::after {
+  background:
+    linear-gradient(135deg, transparent 0 34%, rgba(3, 185, 242, 0.3) 34% 35%, transparent 35% 56%, rgba(255, 225, 77, 0.24) 56% 57%, transparent 57%),
+    linear-gradient(90deg, transparent, rgba(3, 185, 242, 0.2));
+  clip-path: polygon(52% 0, 100% 0, 100% 100%, 36% 100%);
+}
+
 .hero-overlay {
-  border-bottom: 12px solid var(--cyan);
+  background:
+    repeating-linear-gradient(90deg, var(--cyan) 0 92px, var(--teal) 92px 138px, transparent 138px 150px),
+    linear-gradient(90deg, rgba(255, 225, 77, 0.95), rgba(3, 185, 242, 0.88));
+  border-bottom: 0;
   bottom: 0;
+  height: 16px;
   left: 0;
   opacity: 0.95;
   position: absolute;
   right: 38%;
+  z-index: 1;
 }
 
 .hero-content {
@@ -179,6 +223,29 @@ footer a:hover,
   max-width: 620px;
 }
 
+.mesh-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  max-width: 620px;
+}
+
+.mesh-tags span {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    rgba(3, 185, 242, 0.12);
+  background-size: 10px 10px, 10px 10px, auto;
+  border: 1px solid rgba(73, 180, 175, 0.58);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 12px;
+  font-weight: 900;
+  padding: 8px 10px;
+  text-transform: uppercase;
+}
+
 .hero-actions {
   flex-wrap: wrap;
   gap: 12px;
@@ -207,7 +274,8 @@ footer a:hover,
 }
 
 .button-primary {
-  background: var(--cyan);
+  background:
+    linear-gradient(90deg, var(--cyan), var(--teal));
   color: #041014;
 }
 
@@ -237,14 +305,19 @@ footer a:hover,
 }
 
 .trust-strip {
-  background: #ffffff;
-  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(rgba(3, 185, 242, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73, 180, 175, 0.12) 1px, transparent 1px),
+    var(--graphite);
+  background-size: 28px 28px, 28px 28px, auto;
+  border-bottom: 1px solid rgba(3, 185, 242, 0.24);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
 }
 
 .stat {
-  border-right: 1px solid var(--line);
+  border-right: 1px solid rgba(3, 185, 242, 0.2);
+  color: #ffffff;
   min-height: 126px;
   padding: 26px 40px;
 }
@@ -261,7 +334,7 @@ footer a:hover,
 }
 
 .stat span {
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.72);
   display: block;
   font-size: 15px;
   font-weight: 700;
@@ -270,10 +343,15 @@ footer a:hover,
 
 .section {
   padding: 86px 40px;
+  position: relative;
 }
 
 .section-muted {
-  background: #eaf4f6;
+  background:
+    linear-gradient(rgba(3, 185, 242, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73, 180, 175, 0.1) 1px, transparent 1px),
+    #eaf4f6;
+  background-size: 30px 30px, 30px 30px, auto;
 }
 
 .section-heading {
@@ -318,9 +396,14 @@ footer a:hover,
 
 .service-card,
 .faq-item {
-  background: #ffffff;
-  border: 1px solid rgba(16, 19, 22, 0.08);
+  background:
+    linear-gradient(rgba(3, 185, 242, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73, 180, 175, 0.07) 1px, transparent 1px),
+    #ffffff;
+  background-size: 18px 18px, 18px 18px, auto;
+  border: 1px solid rgba(3, 185, 242, 0.18);
   border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
 }
 
 .service-card {
@@ -348,7 +431,11 @@ footer a:hover,
 }
 
 .process-section {
-  background: #ffffff;
+  background:
+    linear-gradient(rgba(3, 185, 242, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73, 180, 175, 0.06) 1px, transparent 1px),
+    #ffffff;
+  background-size: 36px 36px, 36px 36px, auto;
 }
 
 .steps {
@@ -392,7 +479,9 @@ footer a:hover,
 
 .catalog-band {
   align-items: center;
-  background: var(--yellow);
+  background:
+    repeating-linear-gradient(135deg, rgba(16, 19, 22, 0.12) 0 1px, transparent 1px 16px),
+    linear-gradient(90deg, var(--yellow), #f9ff7a 54%, var(--teal));
   display: grid;
   gap: 38px;
   grid-template-columns: minmax(300px, 0.95fr) minmax(300px, 1.05fr);
@@ -428,7 +517,11 @@ footer a:hover,
 }
 
 .product-list li {
-  background: rgba(255, 255, 255, 0.68);
+  background:
+    linear-gradient(rgba(17, 23, 28, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 23, 28, 0.08) 1px, transparent 1px),
+    rgba(255, 255, 255, 0.74);
+  background-size: 14px 14px, 14px 14px, auto;
   border: 1px solid rgba(17, 23, 28, 0.12);
   border-radius: 8px;
   color: #11171c;
@@ -462,19 +555,23 @@ footer a:hover,
 
 .promo-image {
   aspect-ratio: 16 / 9;
-  border: 1px solid rgba(16, 19, 22, 0.1);
+  border: 1px solid rgba(3, 185, 242, 0.34);
   border-radius: 8px;
-  box-shadow: 0 26px 70px rgba(16, 19, 22, 0.18);
+  box-shadow:
+    0 26px 70px rgba(16, 19, 22, 0.18),
+    -12px 12px 0 rgba(3, 185, 242, 0.12);
   object-fit: cover;
   width: 100%;
 }
 
 .location-section {
   background:
+    linear-gradient(rgba(3, 185, 242, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(73, 180, 175, 0.18) 1px, transparent 1px),
     linear-gradient(180deg, rgba(10, 18, 22, 0.78), rgba(10, 18, 22, 0.9)),
     url("/og.png");
   background-position: center;
-  background-size: cover;
+  background-size: 38px 38px, 38px 38px, cover, cover;
   color: #ffffff;
   padding: 92px 40px;
 }
@@ -527,7 +624,11 @@ footer a:hover,
 }
 
 .final-cta {
-  background: var(--coral);
+  background:
+    linear-gradient(rgba(16, 19, 22, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 19, 22, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, var(--coral), var(--yellow));
+  background-size: 24px 24px, 24px 24px, auto;
   color: #170907;
   padding: 78px 40px;
   text-align: center;
