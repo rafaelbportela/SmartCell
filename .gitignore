@@ -18,6 +18,7 @@
 /.next/
 /.vinext/
 /out/
+/vercel-dist/
 
 # misc
 .DS_Store
