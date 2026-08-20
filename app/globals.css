@@ -2,18 +2,17 @@
 
 :root {
   --background: #f1f7f8;
-  --foreground: #101316;
-  --muted: #5d6874;
-  --line: #dce6ea;
+  --foreground: #05070a;
+  --muted: #53606b;
+  --line: #d7e2e8;
   --panel: #ffffff;
-  --panel-dark: #11171c;
+  --panel-dark: #05070a;
   --graphite: #0b1116;
   --mesh-line: rgba(3, 185, 242, 0.16);
-  --mesh-strong: rgba(73, 180, 175, 0.32);
+  --mesh-strong: rgba(3, 185, 242, 0.32);
   --cyan: #03b9f2;
-  --teal: #49b4af;
-  --yellow: #ffe14d;
-  --coral: #ff715b;
+  --blue-dark: #006ea3;
+  --white: #ffffff;
 }
 
 @theme inline {
@@ -35,7 +34,7 @@ body {
   margin: 0;
   background:
     linear-gradient(rgba(3, 185, 242, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(73, 180, 175, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(3, 185, 242, 0.06) 1px, transparent 1px),
     linear-gradient(135deg, #f7fbfc 0%, var(--background) 44%, #e9f2f4 100%);
   background-attachment: fixed;
   background-size: 34px 34px, 34px 34px, auto;
@@ -60,11 +59,75 @@ main {
   position: relative;
 }
 
+@keyframes meshDrift {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+
+  to {
+    background-position: 84px 42px, -42px 84px, 68px 34px;
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(-1.5deg);
+  }
+}
+
+@keyframes scanSweep {
+  from {
+    transform: translateX(-14%);
+  }
+
+  to {
+    transform: translateX(14%);
+  }
+}
+
+@keyframes bluePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(3, 185, 242, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 32px rgba(3, 185, 242, 0.35);
+  }
+}
+
+@keyframes stripRun {
+  from {
+    background-position: 0 0, 0 0;
+  }
+
+  to {
+    background-position: 300px 0, 0 0;
+  }
+}
+
 .site-header {
   align-items: center;
   background:
     linear-gradient(rgba(3, 185, 242, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(73, 180, 175, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     rgba(11, 17, 22, 0.9);
   background-size: 22px 22px, 22px 22px, auto;
   border-bottom: 1px solid rgba(3, 185, 242, 0.28);
@@ -79,6 +142,7 @@ main {
   right: 0;
   top: 0;
   z-index: 10;
+  animation: heroReveal 520ms ease-out both;
   backdrop-filter: blur(14px);
 }
 
@@ -98,6 +162,24 @@ footer div {
   font-weight: 900;
   gap: 10px;
   text-transform: uppercase;
+}
+
+.brand img {
+  background: #ffffff;
+  border: 1px solid rgba(3, 185, 242, 0.46);
+  border-radius: 50%;
+  height: 42px;
+  object-fit: contain;
+  padding: 3px;
+  width: 42px;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.brand:hover img {
+  box-shadow: 0 0 22px rgba(3, 185, 242, 0.38);
+  transform: rotate(-6deg) scale(1.05);
 }
 
 .brand-mark {
@@ -143,7 +225,7 @@ footer a:hover,
 .hero {
   background-image:
     linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(3, 10, 14, 0.78) 40%, rgba(0, 0, 0, 0.24) 100%),
-    url("/og.png");
+    url("/hero-tech.png");
   background-position: center;
   background-size: cover;
   color: #ffffff;
@@ -162,23 +244,25 @@ footer a:hover,
 .hero::before {
   background:
     linear-gradient(rgba(3, 185, 242, 0.18) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(73, 180, 175, 0.18) 1px, transparent 1px),
-    repeating-linear-gradient(135deg, transparent 0 16px, rgba(255, 225, 77, 0.16) 17px 18px, transparent 19px 34px);
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    repeating-linear-gradient(135deg, transparent 0 16px, rgba(3, 185, 242, 0.16) 17px 18px, transparent 19px 34px);
   background-size: 42px 42px, 42px 42px, 34px 34px;
+  animation: meshDrift 16s linear infinite;
   opacity: 0.5;
 }
 
 .hero::after {
   background:
-    linear-gradient(135deg, transparent 0 34%, rgba(3, 185, 242, 0.3) 34% 35%, transparent 35% 56%, rgba(255, 225, 77, 0.24) 56% 57%, transparent 57%),
+    linear-gradient(135deg, transparent 0 34%, rgba(3, 185, 242, 0.3) 34% 35%, transparent 35% 56%, rgba(255, 255, 255, 0.16) 56% 57%, transparent 57%),
     linear-gradient(90deg, transparent, rgba(3, 185, 242, 0.2));
+  animation: scanSweep 7s ease-in-out infinite alternate;
   clip-path: polygon(52% 0, 100% 0, 100% 100%, 36% 100%);
 }
 
 .hero-overlay {
   background:
-    repeating-linear-gradient(90deg, var(--cyan) 0 92px, var(--teal) 92px 138px, transparent 138px 150px),
-    linear-gradient(90deg, rgba(255, 225, 77, 0.95), rgba(3, 185, 242, 0.88));
+    repeating-linear-gradient(90deg, var(--cyan) 0 92px, #ffffff 92px 98px, var(--blue-dark) 98px 138px, transparent 138px 150px),
+    linear-gradient(90deg, rgba(3, 185, 242, 0.95), rgba(255, 255, 255, 0.78));
   border-bottom: 0;
   bottom: 0;
   height: 16px;
@@ -187,6 +271,7 @@ footer a:hover,
   position: absolute;
   right: 38%;
   z-index: 1;
+  animation: stripRun 4s linear infinite;
 }
 
 .hero-content {
@@ -196,8 +281,24 @@ footer a:hover,
   z-index: 1;
 }
 
+.hero-logo {
+  background: #ffffff;
+  border: 1px solid rgba(3, 185, 242, 0.62);
+  border-radius: 50%;
+  box-shadow: 0 18px 50px rgba(3, 185, 242, 0.22);
+  height: 78px;
+  margin-bottom: 22px;
+  object-fit: contain;
+  padding: 5px;
+  width: 78px;
+  animation:
+    heroReveal 560ms ease-out 100ms both,
+    logoFloat 5s ease-in-out 900ms infinite;
+}
+
 .eyebrow {
-  color: var(--teal);
+  animation: heroReveal 560ms ease-out 160ms both;
+  color: var(--cyan);
   font-size: 13px;
   font-weight: 900;
   letter-spacing: 0;
@@ -206,6 +307,7 @@ footer a:hover,
 }
 
 .hero h1 {
+  animation: heroReveal 620ms ease-out 230ms both;
   color: #ffffff;
   font-size: 72px;
   font-weight: 950;
@@ -216,6 +318,7 @@ footer a:hover,
 }
 
 .hero-copy {
+  animation: heroReveal 620ms ease-out 320ms both;
   color: rgba(255, 255, 255, 0.9);
   font-size: 22px;
   line-height: 1.42;
@@ -224,6 +327,7 @@ footer a:hover,
 }
 
 .mesh-tags {
+  animation: heroReveal 620ms ease-out 410ms both;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -237,16 +341,27 @@ footer a:hover,
     linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     rgba(3, 185, 242, 0.12);
   background-size: 10px 10px, 10px 10px, auto;
-  border: 1px solid rgba(73, 180, 175, 0.58);
+  border: 1px solid rgba(3, 185, 242, 0.58);
   color: rgba(255, 255, 255, 0.9);
   font-family: var(--font-geist-mono), monospace;
   font-size: 12px;
   font-weight: 900;
   padding: 8px 10px;
   text-transform: uppercase;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.mesh-tags span:hover {
+  background-color: rgba(3, 185, 242, 0.28);
+  border-color: rgba(255, 255, 255, 0.78);
+  transform: translateY(-2px);
 }
 
 .hero-actions {
+  animation: heroReveal 620ms ease-out 500ms both;
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 34px;
@@ -260,7 +375,9 @@ footer a:hover,
   font-weight: 900;
   justify-content: center;
   min-height: 48px;
+  overflow: hidden;
   padding: 14px 22px;
+  position: relative;
   text-align: center;
   transition:
     background 180ms ease,
@@ -269,13 +386,33 @@ footer a:hover,
     transform 180ms ease;
 }
 
+.button::after {
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.5),
+    transparent
+  );
+  content: "";
+  inset: -40% auto -40% -75%;
+  pointer-events: none;
+  position: absolute;
+  transform: rotate(12deg);
+  transition: left 520ms ease;
+  width: 52%;
+}
+
+.button:hover::after {
+  left: 125%;
+}
+
 .button:hover {
   transform: translateY(-2px);
 }
 
 .button-primary {
   background:
-    linear-gradient(90deg, var(--cyan), var(--teal));
+    linear-gradient(90deg, var(--cyan), #ffffff);
   color: #041014;
 }
 
@@ -291,6 +428,7 @@ footer a:hover,
 }
 
 .hero-meta {
+  animation: heroReveal 620ms ease-out 590ms both;
   color: rgba(255, 255, 255, 0.82);
   flex-wrap: wrap;
   font-size: 14px;
@@ -300,19 +438,20 @@ footer a:hover,
 }
 
 .hero-meta span {
-  border-left: 4px solid var(--yellow);
+  border-left: 4px solid var(--cyan);
   padding-left: 10px;
 }
 
 .trust-strip {
   background:
     linear-gradient(rgba(3, 185, 242, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(73, 180, 175, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     var(--graphite);
   background-size: 28px 28px, 28px 28px, auto;
   border-bottom: 1px solid rgba(3, 185, 242, 0.24);
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  animation: meshDrift 22s linear infinite;
 }
 
 .stat {
@@ -320,6 +459,23 @@ footer a:hover,
   color: #ffffff;
   min-height: 126px;
   padding: 26px 40px;
+  animation: heroReveal 580ms ease-out both;
+  transition:
+    background 200ms ease,
+    transform 200ms ease;
+}
+
+.stat:nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.stat:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.stat:hover {
+  background: rgba(3, 185, 242, 0.12);
+  transform: translateY(-3px);
 }
 
 .stat:last-child {
@@ -349,12 +505,13 @@ footer a:hover,
 .section-muted {
   background:
     linear-gradient(rgba(3, 185, 242, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(73, 180, 175, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(3, 185, 242, 0.07) 1px, transparent 1px),
     #eaf4f6;
   background-size: 30px 30px, 30px 30px, auto;
 }
 
 .section-heading {
+  animation: heroReveal 600ms ease-out both;
   margin: 0 auto 34px;
   max-width: 980px;
 }
@@ -398,17 +555,30 @@ footer a:hover,
 .faq-item {
   background:
     linear-gradient(rgba(3, 185, 242, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(73, 180, 175, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(3, 185, 242, 0.05) 1px, transparent 1px),
     #ffffff;
   background-size: 18px 18px, 18px 18px, auto;
   border: 1px solid rgba(3, 185, 242, 0.18);
   border-radius: 8px;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
 }
 
 .service-card {
   min-height: 232px;
   padding: 26px;
+}
+
+.service-card:hover,
+.faq-item:hover {
+  border-color: rgba(3, 185, 242, 0.48);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+    0 18px 42px rgba(3, 185, 242, 0.14);
+  transform: translateY(-6px);
 }
 
 .service-card h3,
@@ -456,10 +626,18 @@ footer a:hover,
   grid-template-columns: 92px 1fr;
   min-height: 104px;
   padding: 24px 0;
+  transition:
+    border-color 200ms ease,
+    padding-left 200ms ease;
 }
 
 .steps li:last-child {
   border-bottom: 1px solid var(--line);
+}
+
+.steps li:hover {
+  border-color: rgba(3, 185, 242, 0.42);
+  padding-left: 12px;
 }
 
 .steps span {
@@ -467,6 +645,11 @@ footer a:hover,
   font-family: var(--font-geist-mono), monospace;
   font-size: 28px;
   font-weight: 900;
+  transition: transform 200ms ease;
+}
+
+.steps li:hover span {
+  transform: scale(1.08);
 }
 
 .steps p {
@@ -480,12 +663,13 @@ footer a:hover,
 .catalog-band {
   align-items: center;
   background:
-    repeating-linear-gradient(135deg, rgba(16, 19, 22, 0.12) 0 1px, transparent 1px 16px),
-    linear-gradient(90deg, var(--yellow), #f9ff7a 54%, var(--teal));
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 16px),
+    linear-gradient(90deg, #05070a, #0b2434 54%, var(--cyan));
   display: grid;
   gap: 38px;
   grid-template-columns: minmax(300px, 0.95fr) minmax(300px, 1.05fr);
   padding: 76px 40px;
+  animation: meshDrift 24s linear infinite;
 }
 
 .catalog-band > div {
@@ -494,13 +678,17 @@ footer a:hover,
 
 .catalog-band .eyebrow,
 .final-cta .eyebrow {
-  color: #3c3c00;
+  color: #ffffff;
 }
 
 .catalog-band p {
-  color: #31340a;
+  color: rgba(255, 255, 255, 0.76);
   font-weight: 700;
   max-width: 620px;
+}
+
+.catalog-band h2 {
+  color: #ffffff;
 }
 
 .catalog-band .button {
@@ -518,9 +706,9 @@ footer a:hover,
 
 .product-list li {
   background:
-    linear-gradient(rgba(17, 23, 28, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(17, 23, 28, 0.08) 1px, transparent 1px),
-    rgba(255, 255, 255, 0.74);
+    linear-gradient(rgba(3, 185, 242, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    rgba(255, 255, 255, 0.92);
   background-size: 14px 14px, 14px 14px, auto;
   border: 1px solid rgba(17, 23, 28, 0.12);
   border-radius: 8px;
@@ -529,6 +717,15 @@ footer a:hover,
   font-weight: 850;
   min-height: 68px;
   padding: 20px;
+  transition:
+    background 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.product-list li:hover {
+  box-shadow: 0 18px 34px rgba(3, 185, 242, 0.18);
+  transform: translateY(-5px) scale(1.01);
 }
 
 .showcase-section {
@@ -562,18 +759,30 @@ footer a:hover,
     -12px 12px 0 rgba(3, 185, 242, 0.12);
   object-fit: cover;
   width: 100%;
+  animation: bluePulse 4.5s ease-in-out infinite;
+  transition:
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.promo-image:hover {
+  box-shadow:
+    0 30px 78px rgba(16, 19, 22, 0.22),
+    -16px 16px 0 rgba(3, 185, 242, 0.16);
+  transform: translateY(-4px);
 }
 
 .location-section {
   background:
     linear-gradient(rgba(3, 185, 242, 0.18) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(73, 180, 175, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     linear-gradient(180deg, rgba(10, 18, 22, 0.78), rgba(10, 18, 22, 0.9)),
-    url("/og.png");
+    url("/hero-tech.png");
   background-position: center;
   background-size: 38px 38px, 38px 38px, cover, cover;
   color: #ffffff;
   padding: 92px 40px;
+  animation: meshDrift 26s linear infinite;
 }
 
 .location-panel {
@@ -581,7 +790,7 @@ footer a:hover,
 }
 
 .location-panel .eyebrow {
-  color: var(--yellow);
+  color: #ffffff;
 }
 
 .location-panel p {
@@ -625,13 +834,19 @@ footer a:hover,
 
 .final-cta {
   background:
-    linear-gradient(rgba(16, 19, 22, 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(16, 19, 22, 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, var(--coral), var(--yellow));
+    linear-gradient(rgba(3, 185, 242, 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, #05070a, #0b2434 54%, var(--cyan));
   background-size: 24px 24px, 24px 24px, auto;
-  color: #170907;
+  color: #ffffff;
   padding: 78px 40px;
   text-align: center;
+  animation: meshDrift 20s linear infinite;
+}
+
+.final-cta .button-primary {
+  background: #ffffff;
+  color: #05070a;
 }
 
 .final-cta h2 {
@@ -803,5 +1018,16 @@ footer div {
     align-items: flex-start;
     flex-direction: column;
     padding: 26px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
   }
 }
